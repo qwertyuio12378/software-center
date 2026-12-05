@@ -2064,6 +2064,89 @@ html[data-theme] .modal-card p{color:var(--n-muted)}
   html[data-theme] .pp-meta{min-height:0}
   html[data-theme] .prod-plat{gap:6px}
 }
+
+/* ============ 2026·12 极简收束 — 少一层装饰，多一分留白 ============ */
+html[data-theme] .hero{
+  display:block;padding:calc(var(--header-h) + 96px) 0 86px;
+}
+html[data-theme] .hero-copy{max-width:880px}
+html[data-theme] .hero h1{
+  font-size:clamp(46px,6.1vw,84px);line-height:1.03;letter-spacing:-.045em;max-width:780px;margin:26px 0 22px;
+}
+html[data-theme] .lede{max-width:620px;font-size:16px;line-height:1.8}
+
+/* 数字条：四格内凹卡 → 一行细字 */
+html[data-theme] .stats{display:flex;flex-wrap:wrap;align-items:baseline;gap:0;margin:32px 0 0;max-width:none}
+html[data-theme] .stat{
+  display:inline-flex;align-items:baseline;gap:5px;padding:0!important;background:none;box-shadow:none;border-radius:0;
+}
+html[data-theme] .stat + .stat{margin-left:20px;padding-left:20px;position:relative}
+html[data-theme] .stat + .stat::before{
+  display:block!important;content:"";position:absolute;left:0;top:50%;
+  width:3px;height:3px;border-radius:50%;background:var(--n-muted2);opacity:.55;transform:translateY(-50%);
+}
+html[data-theme] .stat b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+html[data-theme] .stat b i{font-size:11px}
+html[data-theme] .stat span{font-size:12px;font-weight:500;letter-spacing:0;color:var(--n-muted2)}
+html[data-theme] .hero-actions{margin-top:34px}
+html[data-theme] .hero-actions .devbtn{display:none}
+
+/* 小胶囊 → 纯文字小标 */
+html[data-theme] .sec-kicker{
+  padding:0;background:none;box-shadow:none;font-size:10px;font-weight:600;letter-spacing:.2em;color:var(--n-muted2);
+}
+html[data-theme] .sec-head h2{margin:12px 0 0}
+html[data-theme] .sec-head p{max-width:620px;font-size:13.5px}
+
+/* 区块呼吸节奏统一 */
+html[data-theme] .official{padding:0 0 96px}
+html[data-theme] .library{padding:0 0 90px}
+
+/* 下载中心工具条：一行，去掉分类行与收藏 */
+html[data-theme] .toolbar{padding:12px;border-radius:20px}
+html[data-theme] .toolbar .cats{display:none!important}
+html[data-theme] .toolbar #favBtn{display:none!important}
+html[data-theme] .resultline{margin:16px 0 0}
+
+/* 页脚：两栏 */
+html[data-theme] .foot-grid{grid-template-columns:minmax(0,1fr) auto;gap:64px}
+
+@media(max-width:760px){
+  html[data-theme] .hero{padding:calc(var(--header-h) + 52px) 0 54px}
+  html[data-theme] .hero h1{font-size:clamp(34px,9.2vw,46px);margin:20px 0 18px}
+  html[data-theme] .lede{font-size:15px}
+  html[data-theme] .stats{margin-top:26px}
+  html[data-theme] .stat + .stat{margin-left:14px;padding-left:14px}
+  html[data-theme] .official{padding:0 0 60px}
+  html[data-theme] .library{padding:0 0 56px}
+  html[data-theme] .foot-grid{grid-template-columns:1fr;gap:30px}
+}
+
+/* 产品卡：四宫格 → 底部一行平台条 */
+html[data-theme] .product-panel{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+html[data-theme] .prod-plats{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;align-content:start;
+  padding:0!important;border:0!important;border-radius:0!important;background:none!important;overflow:visible!important;
+}
+html[data-theme] .pp-chip{
+  width:100%;min-width:0;display:flex;align-items:center;gap:8px;
+  padding:12px 14px;border:0;border-radius:14px;background:var(--n-slot);
+  box-shadow:var(--n-in);font:inherit;font-size:12.5px;font-weight:600;color:var(--n-ink);
+  text-align:left;cursor:pointer;transition:background .2s,box-shadow .2s,color .2s;
+}
+html[data-theme] .pp-chip:hover{background:var(--n-card);box-shadow:var(--n-sh-sm);color:var(--n-accent)}
+html[data-theme] .pp-chip svg{width:15px;height:15px;flex:0 0 auto;color:var(--n-muted);display:block}
+html[data-theme] .pp-dot{margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--n-muted2);flex:0 0 auto}
+html[data-theme] .pp-dot.ok{background:var(--n-mint);box-shadow:0 0 0 3px rgba(18,161,115,.14)}
+html[data-theme] .pp-dot.soon{background:var(--n-warm);box-shadow:0 0 0 3px rgba(180,127,51,.14)}
+html[data-theme="dark"] .pp-chip{background:#161f2e;box-shadow:inset 2px 2px 8px rgba(0,0,0,.5),inset -2px -2px 8px rgba(255,255,255,.02)}
+html[data-theme="dark"] .pp-chip:hover{background:#202b3d;color:var(--n-accent)}
+@media(max-width:760px){
+  html[data-theme] .prod-plats{grid-template-columns:1fr 1fr!important;gap:8px!important}
+}
+
+/* 排序菜单右对齐，避免窄屏撑出横向滚动 */
+html[data-theme] .sort-menu{left:auto!important;right:0}
 </style>
 </head>
 <body id="top">
@@ -2083,8 +2166,6 @@ html[data-theme] .modal-card p{color:var(--n-muted)}
     <nav class="nav" aria-label="主导航">
       <a href="#product">官方产品</a>
       <a href="#library">下载中心</a>
-      <a href="#verify">校验记录</a>
-      <a href="#updates">更新动态</a>
     </nav>
     <div class="header-actions">
       <button class="header-search" type="button" id="headerSearch" aria-label="搜索工具">
@@ -2126,29 +2207,6 @@ html[data-theme] .modal-card p{color:var(--n-muted)}
       </div>
     </div>
 
-    <aside class="verify-card glass" aria-label="最近校验记录">
-      <div class="vc-top"><span class="vc-live"><i></i>Live Verification</span><b id="verifyDate">—</b></div>
-      <div class="vc-count"><b id="heroBigLinks">5</b><span>条官方直链<em>全部逐条实测</em></span></div>
-      <ul class="verify-list" id="heroVerify"></ul>
-      <footer>真实请求留档：HTTP 状态、Content-Type、字节数与校验时间。</footer>
-    </aside>
-  </section>
-
-  <section class="trust wrap" aria-label="官方保障">
-    <div class="trust-grid">
-      <article class="trust-card glass">
-        <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1 1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1-1"/></svg></span>
-        <div><b>官方源直链</b><p>只指向厂商官网或自有云存储，不转存第三方安装包。</p></div>
-      </article>
-      <article class="trust-card glass">
-        <span class="trust-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span>
-        <div><b>逐条实测</b><p>记录 HTTP 状态、Content-Type、真实字节数与校验时间。</p></div>
-      </article>
-      <article class="trust-card glass">
-        <span class="trust-ico warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <div><b>零捆绑</b><p>不插下载器、不改安装包，详情页保留来源与文件头校验。</p></div>
-      </article>
-    </div>
   </section>
 
   <!-- ================= 官方产品 ================= -->
@@ -2217,31 +2275,6 @@ html[data-theme] .modal-card p{color:var(--n-muted)}
     </div>
   </section>
 
-  <!-- ================= 校验记录 ================= -->
-  <section class="verify-sec" id="verify">
-    <div class="wrap verify-inner">
-      <div class="sec-head">
-        <div class="sec-top"><span class="sec-kicker">Verification</span><span class="sec-index">03</span></div>
-        <h2>每条下载，都有据可查</h2>
-        <p>收录时对链接发起真实请求，确认返回的是可执行文件而不是网页，并把 HTTP 状态、Content-Type、真实字节数与校验时间写进详情页。</p>
-      </div>
-      <div class="verify-panel glass">
-        <div class="vchips" id="verifyChips"></div>
-        <div class="vtable" id="verifyTable"></div>
-        <p class="verify-note">体积取自服务器返回的 Content-Length，不是估算；详情页还保留了文件头（PE / ZIP / OLE）校验结果。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 更新动态 ================= -->
-  <section class="updates wrap" id="updates">
-    <div class="sec-head">
-      <div class="sec-top"><span class="sec-kicker">Changelog</span><span class="sec-index">04</span></div>
-      <h2>上架与更新</h2>
-      <p>由后台数据实时生成，只列真实的上架与校验时间。</p>
-    </div>
-    <ol class="timeline" id="updateList"></ol>
-  </section>
 </main>
 
 <footer class="site-footer">
@@ -2261,17 +2294,6 @@ html[data-theme] .modal-card p{color:var(--n-muted)}
         <h4>产品</h4>
         <a href="#product">QXNET</a>
         <a href="#library">下载中心</a>
-        <a href="#verify">校验记录</a>
-      </nav>
-      <nav class="foot-col" aria-label="资源">
-        <h4>资源</h4>
-        <a href="#updates">更新动态</a>
-        <button type="button" data-about>校验说明</button>
-        <a href="#product">官方产品</a>
-      </nav>
-      <nav class="foot-col" aria-label="支持">
-        <h4>快捷入口</h4>
-        <a href="#library">获取安装包</a>
         <a href="#top">回到顶部</a>
       </nav>
     </div>
@@ -3513,12 +3535,10 @@ function renderOfficialProduct(){
   const tiles=plats.length?plats.map(k=>{
     const p=app.platforms[k]||{};
     const live=!p.pending&&!!p.url;
-    return `<div class="prod-plat">
-      <div class="pp-top">${PLAT_ICON[k]||''}<span>${PLAT_LABEL[k]}</span><i class="pp-state ${live?'ok':'soon'}">${live?'可下载':'准备中'}</i></div>
-      <div class="pp-meta">${p.v?verLabel(p.v):'版本待定'} · ${esc(p.type||'格式待定')}<br>${p.size?fmtSize(p.size):'体积待定'}</div>
-      <button type="button" data-prod-plat="${k}">查看安装包</button>
-    </div>`;
-  }).join(''):'<div class="prod-plat"><div class="pp-meta">还没有配置平台</div></div>';
+    return `<button class="pp-chip" type="button" data-prod-plat="${k}">
+      ${PLAT_ICON[k]||''}<span>${PLAT_LABEL[k]}</span><i class="pp-dot ${live?'ok':'soon'}" aria-hidden="true"></i>
+    </button>`;
+  }).join(''):'<div class="pp-chip" style="opacity:.6"><span>还没有配置平台</span></div>';
   box.innerHTML=`
     <div class="prod-main">
       <div class="prod-head">
