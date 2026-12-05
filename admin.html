@@ -656,9 +656,10 @@ html[data-theme] .side{
 html[data-theme="dark"] .side{background:rgba(18,25,39,.74)}
 html[data-theme] .brand-mark{
   background:var(--n-card);color:var(--n-accent);border:0;border-radius:13px;box-shadow:var(--n-sh-sm);
+  display:grid;place-items:center;line-height:0;overflow:visible;
 }
 html[data-theme] .brand-mark::before{display:none}
-html[data-theme] .brand-mark svg{color:var(--n-accent)}
+html[data-theme] .brand-mark svg{color:var(--n-accent);width:21px;height:21px;display:block}
 html[data-theme] .brand b{font-weight:800;letter-spacing:-.01em;color:var(--n-ink)}
 html[data-theme] .brand>span>span{color:var(--n-muted2);letter-spacing:.18em}
 html[data-theme] .side-label{color:var(--n-accent);opacity:.85}
@@ -893,7 +894,7 @@ html[data-theme] .frame-chrome b{color:var(--n-muted2)}
   <aside class="side">
     <a class="brand" href="#" aria-label="返回概览" data-view-link="overview">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 18h14"/></svg>
+        <svg viewBox="4 3.2 16 15.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2v9.4m0 0l-3.7-3.7m3.7 3.7l3.7-3.7M5.2 17.7h13.6"/></svg>
       </span>
       <span><b>弱网坞</b><span>WEAKDOCK · OFFICIAL</span></span>
     </a>
