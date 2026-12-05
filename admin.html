@@ -723,10 +723,19 @@ html[data-theme] .stat i{color:var(--n-muted2)}
 html[data-theme] .stat.accent b{color:var(--n-accent)}
 html[data-theme] .stat.blue b{color:var(--n-accent2)}
 html[data-theme] .stat.warm b{color:var(--n-warm)}
-html[data-theme] .stat-ic{background:var(--n-card);border:0;border-radius:11px;box-shadow:var(--n-sh-sm);color:var(--n-muted2)}
-html[data-theme] .stat.accent .stat-ic{background:var(--n-card);border:0;color:var(--n-accent)}
-html[data-theme] .stat.blue .stat-ic{background:var(--n-card);border:0;color:var(--n-accent2)}
-html[data-theme] .stat.warm .stat-ic{background:var(--n-card);border:0;color:var(--n-warm)}
+html[data-theme] .stat-ic{
+  display:grid;place-items:center;flex:0 0 auto;
+  width:34px;height:34px;border-radius:12px;background:#f4f8fd;border:0;color:var(--n-muted2);
+  box-shadow:3px 3px 8px rgba(150,166,196,.42),-3px -3px 8px rgba(255,255,255,.95),inset 0 1px 0 rgba(255,255,255,.9);
+}
+html[data-theme] .stat-ic svg{width:17px;height:17px}
+html[data-theme] .stat.accent .stat-ic{background:#f4f8fd;border:0;color:var(--n-accent)}
+html[data-theme] .stat.blue .stat-ic{background:#f4f8fd;border:0;color:var(--n-accent2)}
+html[data-theme] .stat.warm .stat-ic{background:#f4f8fd;border:0;color:var(--n-warm)}
+html[data-theme="dark"] .stat-ic,
+html[data-theme="dark"] .stat.accent .stat-ic,
+html[data-theme="dark"] .stat.blue .stat-ic,
+html[data-theme="dark"] .stat.warm .stat-ic{background:#202b3d;box-shadow:3px 3px 9px rgba(0,0,0,.5),-2px -2px 7px rgba(255,255,255,.03),inset 0 1px 0 rgba(255,255,255,.05)}
 
 /* 概览 hero */
 html[data-theme] .ov-hero{
