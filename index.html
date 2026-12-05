@@ -2147,6 +2147,82 @@ html[data-theme="dark"] .pp-chip:hover{background:#202b3d;color:var(--n-accent)}
 
 /* 排序菜单右对齐，避免窄屏撑出横向滚动 */
 html[data-theme] .sort-menu{left:auto!important;right:0}
+
+/* ============ 左上角汉堡 + 左侧抽屉导航 ============ */
+html[data-theme] .site-header .nav{display:none}
+html[data-theme] .header-left{display:flex;align-items:center;gap:14px;min-width:0}
+html[data-theme] .menu-btn{
+  width:40px;height:40px;flex:0 0 auto;border:0;border-radius:13px;display:grid;place-items:center;
+  background:var(--n-card);box-shadow:var(--n-sh-sm);color:var(--n-ink);cursor:pointer;
+  transition:box-shadow .22s,color .22s,transform .22s;
+}
+html[data-theme] .menu-btn:hover{color:var(--n-accent);box-shadow:var(--n-sh);transform:translateY(-1px)}
+html[data-theme] .menu-btn:active{transform:none;box-shadow:var(--n-in)}
+html[data-theme] .menu-btn svg{width:18px;height:18px;display:block}
+
+html[data-theme] .nav-scrim{
+  position:fixed;inset:0;z-index:118;background:rgba(36,46,66,.16);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  opacity:0;visibility:hidden;transition:opacity .38s,visibility .38s;
+}
+html[data-theme] .nav-scrim.show{opacity:1;visibility:visible}
+
+html[data-theme] .nav-drawer{position:fixed;inset:0;z-index:119;pointer-events:none}
+html[data-theme] .nav-panel{
+  pointer-events:auto;position:absolute;left:12px;top:12px;width:min(298px,78vw);max-height:calc(100vh - 24px);overflow:auto;
+  display:flex;flex-direction:column;
+  padding:20px 18px 20px;background:var(--n-card);
+  border-radius:26px;
+  box-shadow:22px 22px 54px -26px rgba(60,80,120,.55),-10px -10px 30px rgba(255,255,255,.75),inset 0 1px 0 rgba(255,255,255,.85);
+  transform:translateX(-104%);transition:transform .5s cubic-bezier(.22,1,.36,1);
+}
+html[data-theme] .nav-drawer.open .nav-panel{transform:none}
+html[data-theme] .nav-top{display:flex;align-items:center;gap:11px}
+html[data-theme] .nav-mark{
+  width:38px;height:38px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;
+  background:var(--n-card);box-shadow:var(--n-sh-sm);color:var(--n-accent);
+}
+html[data-theme] .nav-mark svg{width:19px;height:19px;display:block}
+html[data-theme] .nav-brand{display:flex;flex-direction:column;min-width:0}
+html[data-theme] .nav-brand b{font-size:15px;font-weight:700;color:var(--n-ink)}
+html[data-theme] .nav-brand i{font-style:normal;font-size:8px;letter-spacing:.22em;color:var(--n-muted2);margin-top:3px}
+html[data-theme] .nav-x{
+  margin-left:auto;width:32px;height:32px;flex:0 0 auto;border:0;border-radius:10px;
+  display:grid;place-items:center;background:none;color:var(--n-muted2);cursor:pointer;transition:.2s;
+}
+html[data-theme] .nav-x:hover{background:var(--n-slot);color:var(--n-ink)}
+html[data-theme] .nav-x svg{width:15px;height:15px;display:block}
+html[data-theme] .nav-list{display:flex;flex-direction:column;gap:2px;margin-top:30px}
+html[data-theme] .nav-list a,
+html[data-theme] .nav-list button{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:13px 14px;border:0;border-radius:14px;background:none;
+  font:inherit;font-size:14.5px;font-weight:600;color:var(--n-ink);text-align:left;cursor:pointer;
+  transition:background .2s,color .2s,box-shadow .2s;
+}
+html[data-theme] .nav-list a:hover,
+html[data-theme] .nav-list button:hover{background:#f6f9fe;box-shadow:0 1px 0 rgba(255,255,255,.9),3px 3px 9px rgba(150,166,196,.28);color:var(--n-accent)}
+html[data-theme] .nav-list i{font-style:normal;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--n-muted2)}
+html[data-theme] .nav-sep{height:1px;margin:18px 6px;background:var(--n-line)}
+html[data-theme] .nav-list-sub{margin-top:0}
+html[data-theme] .nav-list-sub button{font-size:13.5px;font-weight:500;padding:11px 14px}
+html[data-theme] .nav-foot{
+  margin-top:24px;padding:14px 6px 0;border-top:1px solid var(--n-line);font-size:10.5px;line-height:1.9;letter-spacing:.04em;color:var(--n-muted2);
+}
+html[data-theme] .nav-foot b{font-weight:600;color:var(--n-muted)}
+html[data-theme="dark"] .nav-panel{
+  background:#1b2536;box-shadow:22px 22px 54px -24px rgba(0,0,0,.8),-8px -8px 26px rgba(255,255,255,.02),inset 0 1px 0 rgba(255,255,255,.05);
+}
+html[data-theme="dark"] .nav-list a:hover,
+html[data-theme="dark"] .nav-list button:hover{background:#202b3d;box-shadow:none}
+html[data-theme="dark"] .nav-scrim{background:rgba(4,8,14,.5)}
+
+@media(max-width:760px){
+  html[data-theme] .header-left{gap:10px}
+  html[data-theme] .menu-btn{width:36px;height:36px;border-radius:11px}
+  html[data-theme] .menu-btn svg{width:17px;height:17px}
+  html[data-theme] .nav-panel{width:min(290px,84vw);padding:18px 18px 22px;border-radius:0 26px 26px 0}
+}
 </style>
 </head>
 <body id="top">
@@ -2157,12 +2233,17 @@ html[data-theme] .sort-menu{left:auto!important;right:0}
 
 <header class="site-header" id="header">
   <div class="header-inner">
-    <a class="brand" href="#top" aria-label="弱网坞首页">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="4 3.2 16 15.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2v9.4m0 0l-3.7-3.7m3.7 3.7l3.7-3.7M5.2 17.7h13.6"/></svg>
-      </span>
-      <span class="brand-text"><b>弱网坞</b><i>WEAKDOCK</i></span>
-    </a>
+    <div class="header-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="#top" aria-label="弱网坞首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="4 3.2 16 15.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.2v9.4m0 0l-3.7-3.7m3.7 3.7l3.7-3.7M5.2 17.7h13.6"/></svg>
+        </span>
+        <span class="brand-text"><b>弱网坞</b><i>WEAKDOCK</i></span>
+      </a>
+    </div>
     <nav class="nav" aria-label="主导航">
       <a href="#product">官方产品</a>
       <a href="#library">下载中心</a>
@@ -2306,6 +2387,33 @@ html[data-theme] .sort-menu{left:auto!important;right:0}
     </div>
   </div>
 </footer>
+
+<!-- ================= 左侧导航抽屉 ================= -->
+<div class="nav-scrim" id="navScrim"></div>
+<aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <div class="nav-panel">
+    <div class="nav-top">
+      <span class="nav-mark" aria-hidden="true">
+        <svg viewBox="4 3.2 16 15.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2v9.4m0 0l-3.7-3.7m3.7 3.7l3.7-3.7M5.2 17.7h13.6"/></svg>
+      </span>
+      <div class="nav-brand"><b>弱网坞</b><i>WEAKDOCK</i></div>
+      <button class="nav-x" id="navX" type="button" aria-label="关闭菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="nav-list" aria-label="站点导航">
+      <a href="#top" data-nav><span>概览</span><i>Top</i></a>
+      <a href="#product" data-nav><span>自研产品</span><i>QXNET</i></a>
+      <a href="#library" data-nav><span>下载中心</span><i>Library</i></a>
+    </nav>
+    <div class="nav-sep"></div>
+    <div class="nav-list nav-list-sub">
+      <button type="button" id="navTheme"><span>切换外观</span><i>Theme</i></button>
+      <button type="button" id="navSite"><span>网站详情</span><i>About</i></button>
+    </div>
+    <div class="nav-foot">官方直链 · 逐条实测<br><b>不转存、不捆绑、不插下载器</b></div>
+  </div>
+</aside>
 
 <!-- ================= 网站详情抽屉 ================= -->
 <div class="scrim" id="siteScrim"></div>
@@ -3628,6 +3736,31 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadCloudC
 let thumbTimer;
 window.addEventListener('resize',()=>{ clearTimeout(thumbTimer); thumbTimer=setTimeout(positionSegThumb,120); });
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>positionSegThumb()).catch(()=>{});
+
+/* ============================================================
+   左侧抽屉导航
+   ============================================================ */
+(() => {
+  const btn=$('#menuBtn'), drawer=$('#navDrawer'), scrim=$('#navScrim'), x=$('#navX');
+  if(!btn||!drawer||!scrim) return;
+  let open=false;
+  const set=on=>{
+    open=on;
+    drawer.classList.toggle('open',on);
+    scrim.classList.toggle('show',on);
+    drawer.setAttribute('aria-hidden',String(!on));
+    btn.setAttribute('aria-expanded',String(on));
+    document.body.classList.toggle('locked',on);
+  };
+  btn.addEventListener('click',()=>set(true));
+  scrim.addEventListener('click',()=>set(false));
+  if(x) x.addEventListener('click',()=>set(false));
+  drawer.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',()=>set(false)));
+  const t=$('#navTheme'); if(t) t.addEventListener('click',()=>{ $('#themeBtn').click(); });
+  const sd=$('#navSite');
+  if(sd) sd.addEventListener('click',()=>{ set(false); setTimeout(()=>{ const b=$('#siteDetailBtn'); if(b) b.click(); },260); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&open) set(false); });
+})();
 </script>
 </body>
 </html>
