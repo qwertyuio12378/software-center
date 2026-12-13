@@ -2788,7 +2788,7 @@ html[data-theme="dark"] .info{
     <a class="home-card" href="#/library">
       <span class="hc-k">02 / LIBRARY</span>
       <b>下载中心</b>
-      <p>6 款工具、5 条官方直链，支持按平台筛选与关键词定位。</p>
+      <p><span id="hcApps">6</span> 款工具、<span id="hcLinks">5</span> 条官方直链，支持按平台筛选与关键词定位。</p>
       <span class="hc-go">打开下载中心 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0l-5-5m5 5l-5 5"/></svg></span>
     </a>
     <a class="home-card" href="#/about">
@@ -4315,6 +4315,9 @@ function renderStats(){
   const hw=$('#heroWin'), hl=$('#heroLinks');
   if(hw) hw.textContent=APPS.filter(a=>a.id!=='qxnet'&&a.platforms.win).length;
   if(hl) hl.textContent=links;
+  const ha=$('#hcApps'), hc=$('#hcLinks');
+  if(ha) ha.textContent=APPS.length;
+  if(hc) hc.textContent=links;
 }
 renderStats();
 
