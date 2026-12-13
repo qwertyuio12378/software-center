@@ -903,6 +903,85 @@ html[data-theme] .frame-chrome b{color:var(--n-muted2)}
   html[data-theme] .panel-body{padding:16px 18px 18px}
 }
 
+/* ===== 按钮光影层：与官网前台同款（顶光 + 缎光 + 彩色光晕 + 悬停扫光） ===== */
+html[data-theme] .btn.primary{
+  position:relative;overflow:hidden;
+  background-image:
+    linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 60%),
+    linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.05) 42%,rgba(255,255,255,0) 64%),
+    radial-gradient(140% 130% at 14% -35%,rgba(255,255,255,.30),rgba(255,255,255,0) 58%),
+    var(--n-grad);
+  background-size:200% 100%,100% 100%,100% 100%,100% 100%;
+  background-position:180% 0,0 0,0 0,0 0;
+  background-repeat:no-repeat;
+  transition:transform .22s ease,box-shadow .22s ease,background-position .7s ease;
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+  box-shadow:
+    0 0 0 1px var(--n-grad-ring),
+    0 1px 1px rgba(18,10,50,.14),
+    0 8px 18px -8px rgba(79,64,190,.5),
+    0 16px 30px -14px rgba(79,143,224,.42),
+    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 -1px 0 rgba(30,18,80,.16);
+}
+html[data-theme] .btn.primary:hover{
+  transform:translateY(-1px);
+  background-position:-80% 0,0 0,0 0,0 0;
+  box-shadow:
+    0 0 0 1px var(--n-grad-ring),
+    0 2px 2px rgba(18,10,50,.14),
+    0 10px 22px -8px rgba(79,64,190,.58),
+    0 20px 38px -14px rgba(79,143,224,.52),
+    inset 0 1px 0 rgba(255,255,255,.6),
+    inset 0 -1px 0 rgba(30,18,80,.16);
+}
+html[data-theme] .btn:not(.primary):not(.ghost):not(.danger):not(.icon-only){
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,0) 62%),
+    var(--n-card);
+  box-shadow:
+    var(--n-sh-sm),
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(150,166,196,.12);
+}
+html[data-theme] .btn:not(.primary):not(.ghost):not(.danger):not(.icon-only):hover{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,0) 62%),
+    var(--n-card);
+  box-shadow:
+    var(--n-sh),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(150,166,196,.14);
+}
+html[data-theme="dark"] .btn.primary{
+  background-image:
+    linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.4) 50%,rgba(255,255,255,0) 60%),
+    linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 44%,rgba(255,255,255,0) 66%),
+    radial-gradient(140% 130% at 14% -35%,rgba(255,255,255,.24),rgba(255,255,255,0) 58%),
+    var(--n-grad);
+  background-size:200% 100%,100% 100%,100% 100%,100% 100%;
+  background-position:180% 0,0 0,0 0,0 0;
+  background-repeat:no-repeat;
+  text-shadow:0 1px 1px rgba(10,8,34,.34);
+}
+html[data-theme="dark"] .btn.primary:hover{
+  background-position:-80% 0,0 0,0 0,0 0;
+}
+html[data-theme="dark"] .btn:not(.primary):not(.ghost):not(.danger):not(.icon-only){
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 62%),
+    var(--n-card);
+  box-shadow:
+    var(--n-sh-sm),
+    inset 0 1px 0 rgba(255,255,255,.07),
+    inset 0 -1px 0 rgba(0,0,0,.2);
+}
+html[data-theme="dark"] .btn:not(.primary):not(.ghost):not(.danger):not(.icon-only):hover{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 62%),
+    var(--n-card);
+}
+
 </style>
 </head>
 <body>
