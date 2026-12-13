@@ -2143,6 +2143,7 @@ html[data-theme="dark"] .pp-chip:hover{background:#202b3d;color:var(--n-accent)}
 @media(max-width:760px){
   html[data-theme] .prod-plats{grid-template-columns:1fr 1fr!important;gap:8px!important}
 }
+html[data-theme] .prod-plats.one{grid-template-columns:1fr!important}
 
 /* 排序菜单右对齐，避免窄屏撑出横向滚动 */
 html[data-theme] .sort-menu{left:auto!important;right:0}
@@ -2818,7 +2819,7 @@ html[data-theme="dark"] .info{
         <ul class="use-list">
           <li>模拟 2G / 3G / 弱 Wi-Fi 等网络条件，验证 App 在真实弱网下的表现。</li>
           <li>自定义延迟、丢包、抖动与带宽上限，复现线上偶发问题。</li>
-          <li>四端同一套规则，手机与桌面联调时不用换工具。</li>
+          <li>弱网规则可自定义保存，复现同一个线上问题。</li>
           <li>安装包陆续上架，已上架的端会直接给出官方下载地址。</li>
         </ul>
       </div>
@@ -3228,11 +3229,6 @@ function applyAdminSnapshot(snap){
   });
   apps.forEach(a=>{
     if(a.id==='qxnet' && (!a.name || /本地未发布/.test(a.name))) a.name='QXNET 2.1.5';
-    /* 自研 QXNET 固定四端：云端缺平台时补「准备中」，保证入口数与规格表一致 */
-    if(a.id==='qxnet' && a.platforms){
-      const fb={win:{v:'2.1.5',type:'EXE'},android:{v:'2.1.5',type:'APK'},ios:{v:'2.1.5',type:'IPA'},os:{v:'2.1.5',type:'HAP'}};
-      Object.keys(fb).forEach(k=>{ if(!a.platforms[k]) a.platforms[k]=Object.assign({pending:true},fb[k]); });
-    }
     if(a.live && a.live.assets){
       Object.keys(a.live.assets).forEach(k=>{
         const v = a.live.assets[k];
@@ -4243,7 +4239,7 @@ function renderOfficialProduct(){
         <a class="btn btn-ghost" href="#library">浏览下载中心</a>
       </div>
     </div>
-    <div class="prod-plats">${tiles}</div>`;
+    <div class="prod-plats${plats.length===1?' one':''}">${tiles}</div>`;
   const openBtn=box.querySelector('[data-prod-open]');
   if(openBtn) openBtn.onclick=()=>openDrawer(app,prefPlatform(app));
   box.querySelectorAll('[data-prod-plat]').forEach(b=>b.onclick=()=>openDrawer(app,b.dataset.prodPlat));
