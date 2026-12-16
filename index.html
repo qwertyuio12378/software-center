@@ -3257,6 +3257,99 @@ html[data-theme] #drawer .cloud-tag{background:var(--n-slot)!important;border:1.
   html[data-theme] .spec-card,html[data-theme] .about-card{padding:20px!important;box-shadow:5px 5px 0 var(--hard)!important}
   html[data-theme] .about-grid{gap:16px!important}
 }
+
+/* ============================================================
+   科技感增强：蓝图网格 / 十字角标 / 终端注释 / 数据编号
+   ============================================================ */
+html[data-theme="light"]{--grid-line:rgba(17,17,16,.048);--grid-accent:rgba(31,75,255,.10)}
+html[data-theme="dark"]{--grid-line:rgba(126,157,255,.075);--grid-accent:rgba(31,75,255,.20)}
+
+html[data-theme] .bg{
+  background-color:var(--n-bg)!important;
+  background-image:
+    radial-gradient(820px 500px at 82% -6%, var(--grid-accent), transparent 62%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px)!important;
+  background-size:100% 100%, 34px 34px, 34px 34px!important;
+  background-position:0 0, -1px 0, 0 -1px!important;
+}
+
+html[data-theme] .hero-art{position:relative;z-index:0}
+html[data-theme] .hero-art::before{
+  content:"";position:absolute;z-index:-1;right:-40px;top:-60px;width:440px;height:440px;pointer-events:none;
+  background:radial-gradient(circle, var(--grid-accent) 0%, transparent 62%);
+}
+
+/* eyebrow 版本码 + 呼吸点 */
+.eb-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10.5px;font-weight:800;letter-spacing:.05em;
+  padding:1px 6px;border-radius:3px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+}
+html[data-theme] .eb-dot{animation:ebPulse 2.4s ease-in-out infinite}
+@keyframes ebPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}50%{box-shadow:0 0 0 5px rgba(255,255,255,0)}}
+
+/* 标题光标 */
+html[data-theme] .hero h1 .grad::after{
+  content:"_";margin-left:.03em;font-weight:700;
+  -webkit-text-fill-color:#1f4bff;color:#1f4bff;
+  animation:curBlink 1.3s steps(1) infinite;
+}
+html[data-theme="dark"] .hero h1 .grad::after{-webkit-text-fill-color:#7e9dff;color:#7e9dff}
+@keyframes curBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+
+/* 区块小标：终端注释样式 + 标题蓝条 */
+html[data-theme] .sec-kicker::before{content:"//";margin-right:5px;opacity:.8}
+html[data-theme] .sec-head h2{position:relative;padding-left:20px!important}
+html[data-theme] .sec-head h2::before{
+  content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:7px;background:#1f4bff;
+}
+html[data-theme="dark"] .sec-head h2::before{background:#2f5bff}
+
+/* 下载面板：四角准星 + 终端提示符 + 扫描线 */
+html[data-theme] .dlpanel{position:relative}
+html[data-theme] .dlpanel::before,
+html[data-theme] .dlpanel::after{
+  content:"";position:absolute;width:22px;height:22px;pointer-events:none;
+}
+html[data-theme] .dlpanel::before{left:-2px;top:-2px;border-left:4px solid #1f4bff;border-top:4px solid #1f4bff}
+html[data-theme] .dlpanel::after{right:-2px;bottom:-2px;border-right:4px solid #1f4bff;border-bottom:4px solid #1f4bff}
+html[data-theme] .dl-file::before{content:"$ ";color:#1f4bff;font-weight:700}
+html[data-theme="dark"] .dl-file::before{color:#7e9dff}
+.dl-badge::before{
+  content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#111110;
+  margin-right:5px;vertical-align:1px;animation:badgeBlink 1.8s steps(2,start) infinite;
+}
+@keyframes badgeBlink{50%{opacity:.25}}
+
+/* 首页入口卡：右上角编号 */
+html[data-theme] .home-links{counter-reset:hc}
+html[data-theme] .home-card{counter-increment:hc}
+html[data-theme] .home-card::after{
+  content:"0" counter(hc);position:absolute;top:22px;right:24px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11px;font-weight:800;letter-spacing:.12em;color:#1f4bff;
+}
+html[data-theme="dark"] .home-card::after{color:#7e9dff}
+html[data-theme] .home-card b{padding-right:36px}
+
+/* 产品页：kicker 注释化 */
+html[data-theme] .prod-kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important}
+html[data-theme] .prod-kicker::before{content:"//";margin-right:5px;opacity:.85}
+
+/* 按钮悬停外发光（保留硬投影） */
+html[data-theme] .btn-primary:hover{box-shadow:8px 8px 0 #1f4bff,0 0 26px rgba(31,75,255,.45)!important}
+html[data-theme] .dl-main:hover{box-shadow:8px 8px 0 var(--hard),0 0 26px rgba(31,75,255,.5)!important}
+html[data-theme] .dl:hover{box-shadow:6px 6px 0 var(--hard),0 0 20px rgba(31,75,255,.45)!important}
+
+@media(max-width:1000px){
+  html[data-theme] .hero-art::before{right:0!important;top:-20px!important;width:100%!important;height:320px!important}
+}
+@media(max-width:760px){
+  html[data-theme] .hero h1 .grad::after{display:none}
+  html[data-theme] .home-card::after{top:20px;right:20px}
+}
 </style>
 </head>
 <body id="top">
@@ -3298,7 +3391,7 @@ html[data-theme] #drawer .cloud-tag{background:var(--n-slot)!important;border:1.
 <div class="view active" data-view="home">
 <section class="hero wrap">
     <div class="hero-copy">
-      <div class="eyebrow"><i class="eb-dot"></i>QXNET 2.1.5 · 安卓版已上架</div>
+      <div class="eyebrow"><i class="eb-dot"></i><span class="eb-code">QX-2.1.5</span>安卓版已上架</div>
       <h1>QXNET<br><span class="grad">安卓安装包下载</span></h1>
       <p class="lede">
         一个用来模拟弱网的小工具：延迟、丢包、限速和抖动都能自己设，在电脑前复现手机上的网络问题。目前只上架了安卓安装包；下载中心另外整理了几个常用开发工具的官方链接。
