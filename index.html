@@ -3350,6 +3350,223 @@ html[data-theme] .dl:hover{box-shadow:6px 6px 0 var(--hard),0 0 20px rgba(31,75,
   html[data-theme] .hero h1 .grad::after{display:none}
   html[data-theme] .home-card::after{top:20px;right:20px}
 }
+/* ============================================================
+   按钮层次感：键帽厚度 + 双层底板 + 内嵌细框 + 按压回弹
+   ============================================================ */
+html[data-theme="light"]{--b-ink:#111110;--b-blue:#1f4bff;--b-plate:#b9c8ff;--b-hi:rgba(255,255,255,.30);--b-lo:rgba(0,0,0,.45)}
+html[data-theme="dark"]{--b-ink:#f2f2ec;--b-blue:#1f4bff;--b-plate:#7e9dff;--b-hi:rgba(255,255,255,.50);--b-lo:rgba(0,0,0,.30)}
+
+html[data-theme] .btn{position:relative}
+html[data-theme] .btn::before{
+  content:"";position:absolute;inset:4px;border-radius:3px;pointer-events:none;
+  border:1px solid rgba(255,255,255,.24);
+}
+html[data-theme] .btn-ghost::before{border-color:rgba(17,17,16,.12)}
+html[data-theme="dark"] .btn-ghost::before{border-color:rgba(242,242,236,.18)}
+html[data-theme="dark"] .btn-primary::before{border-color:rgba(17,17,16,.16)}
+
+/* 主按钮：键帽 + 墨色挤出厚度 + 蓝色底板 */
+html[data-theme] .btn-primary,
+html[data-theme] .hero-actions .btn-primary{
+  box-shadow:
+    inset 0 1.5px 0 var(--b-hi),
+    inset 0 -3px 0 var(--b-lo),
+    4px 4px 0 var(--b-ink),
+    8px 8px 0 var(--b-blue)!important;
+}
+html[data-theme] .btn-primary:hover,
+html[data-theme] .hero-actions .btn-primary:hover{
+  box-shadow:
+    inset 0 1.5px 0 var(--b-hi),
+    inset 0 -3px 0 var(--b-lo),
+    5px 5px 0 var(--b-ink),
+    10px 10px 0 var(--b-blue),
+    0 0 26px rgba(31,75,255,.45)!important;
+}
+html[data-theme] .btn-primary:active,
+html[data-theme] .hero-actions .btn-primary:active{
+  transform:translate(3px,3px)!important;
+  box-shadow:
+    inset 0 1px 0 var(--b-hi),
+    inset 0 -1px 0 var(--b-lo),
+    1px 1px 0 var(--b-ink),
+    2px 2px 0 var(--b-blue)!important;
+}
+
+/* 次按钮：白键帽 + 单层墨影（比主按钮低一档） */
+html[data-theme] .btn-ghost{
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.95),
+    inset 0 -3px 0 rgba(17,17,16,.10),
+    4px 4px 0 var(--b-ink)!important;
+}
+html[data-theme] .btn-ghost:hover{
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 0 -3px 0 rgba(17,17,16,.08),
+    6px 6px 0 var(--b-blue),
+    0 0 20px rgba(31,75,255,.28)!important;
+}
+html[data-theme] .btn-ghost:active{
+  transform:translate(3px,3px)!important;
+  box-shadow:inset 0 1px 0 #fff,1px 1px 0 var(--b-ink)!important;
+}
+html[data-theme="dark"] .btn-ghost{
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.35),4px 4px 0 var(--b-blue)!important;
+}
+html[data-theme="dark"] .btn-ghost:hover{
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 -3px 0 rgba(0,0,0,.30),6px 6px 0 var(--b-blue),0 0 20px rgba(31,75,255,.45)!important;
+}
+
+/* 大蓝按钮（下载面板 / 抽屉）：蓝键帽 + 墨色挤出 + 淡蓝底板 */
+html[data-theme] .dl-main,
+html[data-theme] #drawer .d-dl{
+  position:relative;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.36),
+    inset 0 -3px 0 rgba(0,0,0,.26),
+    4px 4px 0 var(--b-ink),
+    8px 8px 0 var(--b-plate)!important;
+}
+html[data-theme] .dl-main::before,
+html[data-theme] #drawer .d-dl::before{
+  content:"";position:absolute;inset:4px;border-radius:3px;pointer-events:none;
+  border:1px solid rgba(255,255,255,.26);
+}
+html[data-theme] .dl-main:hover,
+html[data-theme] #drawer .d-dl:hover{
+  transform:translate(-2px,-2px)!important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.42),
+    inset 0 -3px 0 rgba(0,0,0,.22),
+    5px 5px 0 var(--b-ink),
+    10px 10px 0 var(--b-plate),
+    0 0 26px rgba(31,75,255,.5)!important;
+}
+html[data-theme] .dl-main:active,
+html[data-theme] #drawer .d-dl:active{
+  transform:translate(3px,3px)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),1px 1px 0 var(--b-ink),2px 2px 0 var(--b-plate)!important;
+}
+html[data-theme="dark"] .dl-main,
+html[data-theme="dark"] #drawer .d-dl{
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.36),
+    inset 0 -3px 0 rgba(0,0,0,.30),
+    4px 4px 0 #07080c,
+    8px 8px 0 #7e9dff!important;
+}
+html[data-theme="dark"] .dl-main:hover,
+html[data-theme="dark"] #drawer .d-dl:hover{
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.42),
+    inset 0 -3px 0 rgba(0,0,0,.26),
+    5px 5px 0 #07080c,
+    10px 10px 0 #7e9dff,
+    0 0 26px rgba(31,75,255,.5)!important;
+}
+html[data-theme="dark"] .dl-main:active,
+html[data-theme="dark"] #drawer .d-dl:active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),1px 1px 0 #07080c,2px 2px 0 #7e9dff!important;
+}
+
+/* 列表下载按钮 .dl */
+html[data-theme] .dl{
+  position:relative;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.34),
+    inset 0 -3px 0 rgba(0,0,0,.24),
+    3px 3px 0 var(--b-ink),
+    6px 6px 0 var(--b-plate)!important;
+}
+html[data-theme] .dl::before{
+  content:"";position:absolute;inset:3px;border-radius:3px;pointer-events:none;
+  border:1px solid rgba(255,255,255,.24);
+}
+html[data-theme] .dl:hover{
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.4),
+    inset 0 -3px 0 rgba(0,0,0,.20),
+    4px 4px 0 var(--b-ink),
+    8px 8px 0 var(--b-plate),
+    0 0 20px rgba(31,75,255,.4)!important;
+}
+html[data-theme="dark"] .dl{
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.34),
+    inset 0 -3px 0 rgba(0,0,0,.28),
+    3px 3px 0 #07080c,
+    6px 6px 0 #7e9dff!important;
+}
+html[data-theme="dark"] .dl:hover{
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.4),
+    inset 0 -3px 0 rgba(0,0,0,.24),
+    4px 4px 0 #07080c,
+    8px 8px 0 #7e9dff,
+    0 0 20px rgba(31,75,255,.4)!important;
+}
+html[data-theme] .dl.soon,
+html[data-theme] .dl.soon:hover{
+  box-shadow:inset 0 1px 0 #fff,3px 3px 0 var(--b-ink)!important;
+}
+html[data-theme] .dl.soon::before{border-color:rgba(17,17,16,.10)}
+html[data-theme="dark"] .dl.soon,
+html[data-theme="dark"] .dl.soon:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),3px 3px 0 #1f4bff!important;
+}
+html[data-theme="dark"] .dl.soon::before{border-color:rgba(255,255,255,.14)}
+
+/* 小方按钮 info / icon-btn / menu-btn：小厚度 + 悬停抬升 */
+html[data-theme] .info,
+html[data-theme] .icon-btn,
+html[data-theme] .menu-btn{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(17,17,16,.10),3px 3px 0 var(--b-ink)!important;
+}
+html[data-theme] .info:hover,
+html[data-theme] .icon-btn:hover,
+html[data-theme] .menu-btn:hover{
+  transform:translate(-1px,-1px)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(17,17,16,.08),4px 4px 0 var(--b-blue),0 0 14px rgba(31,75,255,.3)!important;
+}
+html[data-theme="dark"] .info,
+html[data-theme="dark"] .icon-btn,
+html[data-theme="dark"] .menu-btn{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.35),3px 3px 0 var(--b-blue)!important;
+}
+html[data-theme="dark"] .info:hover,
+html[data-theme="dark"] .icon-btn:hover,
+html[data-theme="dark"] .menu-btn:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.30),4px 4px 0 var(--b-blue),0 0 14px rgba(31,75,255,.45)!important;
+}
+
+/* 收藏小星：2px 小厚度 */
+html[data-theme] .fav{box-shadow:2px 2px 0 var(--b-ink)!important}
+html[data-theme] .fav:hover,html[data-theme] .fav.on{box-shadow:2px 2px 0 #111110!important}
+html[data-theme="dark"] .fav{box-shadow:2px 2px 0 var(--b-blue)!important}
+html[data-theme="dark"] .fav:hover,html[data-theme="dark"] .fav.on{box-shadow:2px 2px 0 #111110!important}
+
+/* 顶栏搜索框：悬停/聚焦出小硬影 */
+html[data-theme] .header-search:hover{box-shadow:3px 3px 0 var(--b-ink)!important}
+html[data-theme] .header-search:focus-within{box-shadow:3px 3px 0 var(--b-blue)!important;border-color:var(--accent-ink)!important}
+html[data-theme="dark"] .header-search:hover{box-shadow:3px 3px 0 var(--b-blue)!important}
+
+/* 选中态蓝 chip / 分段：内嵌高光 + 底部厚度 */
+html[data-theme] .chip.on,
+html[data-theme] .seg button.on,
+html[data-theme] .cats button.on,
+html[data-theme] #drawer .d-plats button.on{
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.32),inset 0 -2px 0 rgba(0,0,0,.22)!important;
+}
+
+/* 悬停时图标下沉一点，强化按压感 */
+html[data-theme] .btn-primary svg,
+html[data-theme] .dl-main svg,
+html[data-theme] .dl .ico svg{transition:transform .2s ease}
+html[data-theme] .btn-primary:hover svg,
+html[data-theme] .dl-main:hover svg,
+html[data-theme] .dl:hover .ico svg{transform:translateY(2px)}
+
 </style>
 </head>
 <body id="top">
