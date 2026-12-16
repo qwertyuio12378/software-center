@@ -3571,6 +3571,162 @@ html[data-theme] .dl:hover .ico svg{transform:translateY(2px)}
 /* 页脚品牌图标居中修正：.foot-brand span 曾把 .brand-mark 变成 block 并上移 4px */
 html[data-theme] .foot-brand .brand-mark{display:grid!important;place-items:center!important;margin-top:0!important}
 html[data-theme] .foot-brand .brand-mark svg{display:block;margin:0!important}
+
+/* ============================================================
+   按钮回弹：按下快、松开带过冲弹簧；触屏不残留悬停抬起
+   ============================================================ */
+html[data-theme] .btn-primary,
+html[data-theme] .btn-ghost,
+html[data-theme] .dl-main,
+html[data-theme] .dl,
+html[data-theme] .info,
+html[data-theme] .icon-btn,
+html[data-theme] .menu-btn,
+html[data-theme] .fav,
+html[data-theme] .sort-btn,
+html[data-theme] .pp-chip,
+html[data-theme] .site-entry,
+html[data-theme] #drawer .d-dl{
+  transition:transform .36s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease,background-color .2s ease,color .2s ease,border-color .2s ease!important;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+
+/* 按下：快速下沉 */
+html[data-theme] .btn-primary:active,
+html[data-theme] .hero-actions .btn-primary:active{
+  transform:translate(3px,3px)!important;
+  box-shadow:inset 0 1px 0 var(--b-hi),inset 0 -1px 0 var(--b-lo),1px 1px 0 var(--b-ink),2px 2px 0 var(--b-blue)!important;
+  transition:transform .07s ease-out,box-shadow .07s ease-out!important;
+}
+html[data-theme] .btn-ghost:active{
+  transform:translate(3px,3px)!important;
+  box-shadow:inset 0 1px 0 #fff,1px 1px 0 var(--b-ink)!important;
+  transition:transform .07s ease-out,box-shadow .07s ease-out!important;
+}
+html[data-theme="dark"] .btn-ghost:active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),1px 1px 0 var(--b-blue)!important;
+}
+html[data-theme] .dl-main:active,
+html[data-theme] #drawer .d-dl:active{
+  transform:translate(3px,3px)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),1px 1px 0 var(--b-ink),2px 2px 0 var(--b-plate)!important;
+  transition:transform .07s ease-out,box-shadow .07s ease-out!important;
+}
+html[data-theme="dark"] .dl-main:active,
+html[data-theme="dark"] #drawer .d-dl:active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),1px 1px 0 #07080c,2px 2px 0 #7e9dff!important;
+}
+html[data-theme] .dl:active{
+  transform:translate(2px,2px)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.24),1px 1px 0 var(--b-ink),2px 2px 0 var(--b-plate)!important;
+  transition:transform .07s ease-out,box-shadow .07s ease-out!important;
+}
+html[data-theme="dark"] .dl:active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.28),1px 1px 0 #07080c,2px 2px 0 #7e9dff!important;
+}
+html[data-theme] .dl.soon:active{
+  transform:translate(2px,2px)!important;
+  box-shadow:inset 0 1px 0 #fff,1px 1px 0 var(--b-ink)!important;
+  transition:transform .07s ease-out,box-shadow .07s ease-out!important;
+}
+html[data-theme="dark"] .dl.soon:active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),1px 1px 0 #1f4bff!important;
+}
+html[data-theme] .info:active,
+html[data-theme] .icon-btn:active,
+html[data-theme] .menu-btn:active{
+  transform:translate(2px,2px)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),1px 1px 0 var(--b-ink)!important;
+  transition:transform .07s ease-out,box-shadow .07s ease-out!important;
+}
+html[data-theme="dark"] .info:active,
+html[data-theme="dark"] .icon-btn:active,
+html[data-theme="dark"] .menu-btn:active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),1px 1px 0 var(--b-blue)!important;
+}
+html[data-theme] .fav:active{
+  transform:translate(1px,1px)!important;
+  box-shadow:1px 1px 0 var(--b-ink)!important;
+  transition:transform .07s ease-out,box-shadow .07s ease-out!important;
+}
+html[data-theme="dark"] .fav:active{box-shadow:1px 1px 0 var(--b-blue)!important}
+html[data-theme] .sort-btn:active,
+html[data-theme] .pp-chip:active{
+  transform:translate(2px,2px)!important;
+  box-shadow:1px 1px 0 var(--hard)!important;
+  transition:transform .07s ease-out,box-shadow .07s ease-out!important;
+}
+html[data-theme] .site-entry:active{
+  transform:translate(1px,1px)!important;
+  transition:transform .07s ease-out!important;
+}
+
+/* 触屏（无真实悬停）：屏蔽粘滞 hover，只有按下/松开回弹 */
+@media (hover:none),(pointer:coarse){
+  html[data-theme] .btn-primary:hover:not(:active),
+  html[data-theme] .hero-actions .btn-primary:hover:not(:active){
+    transform:none!important;
+    box-shadow:inset 0 1.5px 0 var(--b-hi),inset 0 -3px 0 var(--b-lo),4px 4px 0 var(--b-ink),8px 8px 0 var(--b-blue)!important;
+  }
+  html[data-theme] .btn-ghost:hover:not(:active){
+    transform:none!important;color:var(--n-ink)!important;border-color:var(--n-ink)!important;
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -3px 0 rgba(17,17,16,.10),4px 4px 0 var(--b-ink)!important;
+  }
+  html[data-theme="dark"] .btn-ghost:hover:not(:active){
+    color:var(--n-ink)!important;border-color:var(--n-ink)!important;transform:none!important;
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.35),4px 4px 0 var(--b-blue)!important;
+  }
+  html[data-theme] .dl-main:hover:not(:active),
+  html[data-theme] #drawer .d-dl:hover:not(:active){
+    transform:none!important;
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.36),inset 0 -3px 0 rgba(0,0,0,.26),4px 4px 0 var(--b-ink),8px 8px 0 var(--b-plate)!important;
+  }
+  html[data-theme="dark"] .dl-main:hover:not(:active),
+  html[data-theme="dark"] #drawer .d-dl:hover:not(:active){
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.36),inset 0 -3px 0 rgba(0,0,0,.30),4px 4px 0 #07080c,8px 8px 0 #7e9dff!important;
+  }
+  html[data-theme] .dl:hover:not(:active){
+    transform:none!important;
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -3px 0 rgba(0,0,0,.24),3px 3px 0 var(--b-ink),6px 6px 0 var(--b-plate)!important;
+  }
+  html[data-theme="dark"] .dl:hover:not(:active){
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -3px 0 rgba(0,0,0,.28),3px 3px 0 #07080c,6px 6px 0 #7e9dff!important;
+  }
+  html[data-theme] .dl.soon:hover:not(:active){
+    transform:none!important;
+    box-shadow:inset 0 1px 0 #fff,3px 3px 0 var(--b-ink)!important;
+  }
+  html[data-theme="dark"] .dl.soon:hover:not(:active){
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),3px 3px 0 #1f4bff!important;
+  }
+  html[data-theme] .info:hover:not(:active),
+  html[data-theme] .icon-btn:hover:not(:active),
+  html[data-theme] .menu-btn:hover:not(:active){
+    transform:none!important;color:var(--n-ink)!important;border-color:var(--n-ink)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(17,17,16,.10),3px 3px 0 var(--b-ink)!important;
+  }
+  html[data-theme="dark"] .info:hover:not(:active),
+  html[data-theme="dark"] .icon-btn:hover:not(:active),
+  html[data-theme="dark"] .menu-btn:hover:not(:active){
+    transform:none!important;color:var(--n-ink)!important;border-color:var(--n-ink)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.35),3px 3px 0 var(--b-blue)!important;
+  }
+  html[data-theme] .fav:not(.on):hover:not(:active){background:var(--n-card)!important;color:var(--n-ink)!important}
+  html[data-theme] .pp-chip:hover:not(:active){
+    transform:none!important;background:var(--n-slot)!important;color:var(--n-ink)!important;border-color:var(--n-ink)!important;box-shadow:none!important;
+  }
+  html[data-theme] .sort-btn:hover:not(:active){
+    transform:none!important;color:var(--n-ink)!important;border-color:var(--n-ink)!important;box-shadow:none!important;
+  }
+  html[data-theme] .site-entry:hover:not(:active){color:var(--n-ink)!important;border-color:var(--n-ink)!important}
+  html[data-theme] .site-entry:hover:not(:active) svg{transform:none!important}
+  html[data-theme] .btn-primary:hover:not(:active) svg,
+  html[data-theme] .dl-main:hover:not(:active) svg,
+  html[data-theme] .dl:hover:not(:active) .ico svg{transform:none!important}
+  html[data-theme] .header-search:hover:not(:active){box-shadow:none!important}
+}
+
 </style>
 </head>
 <body id="top">
@@ -5277,6 +5433,8 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>positio
   }));
 })();
 
+/* iOS Safari：有 touchstart 监听才触发 :active 按压态 */
+document.addEventListener('touchstart', function(){}, {passive:true});
 </script>
 </body>
 </html>
